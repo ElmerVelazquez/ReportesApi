@@ -24,4 +24,5 @@ Route::resource('/audit',AuditController::class)->except(['create', 'edit','stor
 Route::resource('/employee',EmployeeController::class)->except(['create', 'edit']);
 Route::resource('/equipment-brand',EquipmentBrandController::class)->except(['create', 'edit']);
 Route::resource('/equipment-model',EquipmentModelController::class)->except(['create', 'edit']);
-
+Route::get('/pdf/check', [PdfController::class, 'check']);
+Route::post('/pdf/generate', [PdfController::class, 'generate']);

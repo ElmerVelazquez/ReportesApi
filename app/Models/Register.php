@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\UseResource;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Http\Resources\ApiResource;
 
 #[UseResource(ApiResource::class)]
@@ -47,9 +48,14 @@ class Register extends Model
         return $this->belongsTo(Employee::class, 'receptor_id');
     }
 
-    public function letters()
+    public function documents(): HasMany
     {
-        return $this->hasOne(Letter::class);
+        return $this->hasMany(Letter::class);
+    }
+
+    public function letters(): HasMany
+    {
+        return $this->documents();
     }
 
 }

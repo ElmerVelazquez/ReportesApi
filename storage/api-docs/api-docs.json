@@ -1363,6 +1363,110 @@
                 }
             }
         },
+        "/api/pdf/check": {
+            "get": {
+                "tags": [
+                    "PDF"
+                ],
+                "summary": "Verificar si un PDF existe y devolverlo",
+                "operationId": "pdfCheck",
+                "parameters": [
+                    {
+                        "name": "file",
+                        "in": "query",
+                        "description": "Nombre del archivo PDF generado",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "reporte-pdf-20260703_120000.pdf"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Archivo PDF devuelto correctamente",
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "PDF no encontrado"
+                    }
+                }
+            }
+        },
+        "/api/pdf/generate": {
+            "post": {
+                "tags": [
+                    "PDF"
+                ],
+                "summary": "Generar un PDF y devolver su URL pública",
+                "operationId": "pdfGenerate",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "register_id"
+                                ],
+                                "properties": {
+                                    "register_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "title": {
+                                        "type": "string",
+                                        "example": "Reporte PDF",
+                                        "nullable": true
+                                    },
+                                    "content": {
+                                        "type": "string",
+                                        "example": "Este es un PDF generado correctamente.",
+                                        "nullable": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "PDF generado correctamente y guardado en storage",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "letter_id": {
+                                            "type": "integer",
+                                            "example": 15
+                                        },
+                                        "register_id": {
+                                            "type": "integer",
+                                            "example": 1
+                                        },
+                                        "url": {
+                                            "type": "string",
+                                            "example": "http://localhost/api/pdf/check?file=register-1-reporte-pdf-20260703_120000.pdf"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Error de validación"
+                    }
+                }
+            }
+        },
         "/api/registers": {
             "get": {
                 "tags": [
@@ -1935,6 +2039,13 @@
                             "receptor": {
                                 "$ref": "#/components/schemas/Employee"
                             },
+                            "letters": {
+                                "description": "Documentos asociados al registro",
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/Letter"
+                                }
+                            },
                             "created_at": {
                                 "type": "string",
                                 "format": "date-time"
@@ -2070,6 +2181,10 @@
         {
             "name": "Letters",
             "description": "Letters"
+        },
+        {
+            "name": "PDF",
+            "description": "PDF"
         },
         {
             "name": "Registers",

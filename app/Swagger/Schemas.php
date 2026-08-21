@@ -191,6 +191,12 @@ class Schemas {
                     new OA\Property(property: 'equipment', ref: '#/components/schemas/Equipment'),
                     new OA\Property(property: 'emisor', ref: '#/components/schemas/Employee'),
                     new OA\Property(property: 'receptor', ref: '#/components/schemas/Employee'),
+                    new OA\Property(
+                        property: 'letters',
+                        type: 'array',
+                        items: new OA\Items(ref: '#/components/schemas/Letter'),
+                        description: 'Documentos asociados al registro'
+                    ),
                     new OA\Property(property: 'created_at', type: 'string', format: 'date-time'),
                     new OA\Property(property: 'updated_at', type: 'string', format: 'date-time'),
                 ]

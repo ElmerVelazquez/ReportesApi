@@ -16,6 +16,9 @@ class Letter extends Model
     protected $fillable = [
         'register_id',
         'date',
+        'title',
+        'content',
+        'file_path',
     ];
 
     public function register()
