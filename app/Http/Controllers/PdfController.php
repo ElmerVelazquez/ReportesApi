@@ -52,23 +52,17 @@ class PdfController extends Controller
         $storedFileName = 'register-' . $registerId . '-' . $fileName . '-' . $uniqueFileId . '.pdf';
         $filePath = 'pdf/registers/' . $registerId . '/' . $storedFileName;
 
-        $html = '
-            <html>
-                <head>
-                    <meta charset="utf-8">
-                    <style>
-                        body { font-family: DejaVu Sans, sans-serif; font-size: 12px; }
-                        h1 { color: #1f2937; }
-                    </style>
-                </head>
-                <body>
-                    <h1>' . e($title) . '</h1>
-                    <p>' . e($content) . '</p>
-                </body>
-            </html>
-        ';
+        Storage::disk('public')->put($filePath, Pdf::loadView('pdf.register', [
+            'title' => $title,
+            'content' => $content,
+            'date' => now()->toDateString(),
+            'employee_name' => $data['employee_name'] ?? '',
+            'employee_position' => $data['employee_position'] ?? '',
+            'company_name' => $data['company_name'] ?? '',
+            'company_representative' => $data['company_representative'] ?? '',
+            'company_representative_position' => $data['company_representative_position'] ?? '',
+        ])->output());
 
-        Storage::disk('public')->put($filePath, Pdf::loadHTML($html)->output());
         $letter = Letter::create([
             'register_id' => $registerId,
             'date' => now()->toDateString(),
@@ -76,7 +70,6 @@ class PdfController extends Controller
             'content' => $content,
             'file_path' => $filePath,
         ]);
-
         return response()->json([
             'letter_id' => $letter->id,
             'register_id' => $registerId,
